@@ -6,6 +6,14 @@ A CLI tool for indexing all git repos and code projects on your computer
 
 ## Installation
 
+### Homebrew (Recommended)
+
+```bash
+brew install ronkitay/tap/griffin
+```
+
+This installs `griffin` along with its `fzf` and `tree` dependencies and removes the macOS quarantine attribute automatically.
+
 ### Quick Install (One-liner)
 
 ```bash

@@ -39,3 +39,24 @@ changelog:
     exclude:
       - "^docs:"
       - "^test:"
+
+homebrew_casks:
+  - name: griffin
+    repository:
+      owner: ronkitay
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: "https://github.com/ronkitay/griffin"
+    description: "Git Repository Indexer for Fuzzy Finding and Inspection"
+    dependencies:
+      - formula: fzf
+      - formula: tree
+    hooks:
+      post:
+        install: |
+          if OS.mac?
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/griffin"]
+          end
+    caveats: |
+      To enable shell integration, add the following to your ~/.zshrc:
+        source <(griffin shell-integration)
