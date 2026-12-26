@@ -53,10 +53,13 @@ homebrew_casks:
       - formula: tree
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/griffin"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/griffin"]
           end
+    zap:
+      trash:
+        - "~/.config/griffin"
     caveats: |
       To enable shell integration, add the following to your ~/.zshrc:
         source <(griffin shell-integration)
