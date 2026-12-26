@@ -14,14 +14,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 0
-
-    - name: Install packages
-      run: HOMEBREW_NO_INSTALL_CLEANUP=1 brew install goreleaser
 
     - name: Set up Go
       uses: actions/setup-go@v5
@@ -29,10 +26,13 @@ jobs:
         go-version: 1.24
 
     - name: Test Griffin
-      run: make test
+      run: go test ./...
 
-    - name: Release Griffin Binary
+    - name: Run GoReleaser
+      uses: goreleaser/goreleaser-action@v6
+      with:
+        version: "~> v2"
+        args: release --clean
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
-      run: make release
