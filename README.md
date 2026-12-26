@@ -12,9 +12,15 @@ A CLI tool for indexing all git repos and code projects on your computer
 brew install ronkitay/tap/griffin
 ```
 
+To upgrade later:
+
+```bash
+brew upgrade griffin
+```
+
 This installs `griffin` along with its `fzf` and `tree` dependencies and removes the macOS quarantine attribute automatically.
 
-### Quick Install (One-liner)
+### Manual Install (One-liner)
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/ronkitay/griffin/main/install.sh | sh
@@ -93,9 +99,8 @@ Add the following to your ~/.zshrc
 source <(griffin shell-integration)
 ```
 
-**Note:** Make sure you have `tree` and `fzf` installed for this command to work.
+**Note:** Shell integration requires `tree` and `fzf`. Homebrew installs these automatically; if you used the manual installer, install them separately:
 
 ```bash
-brew install fzf
-brew install tree
+brew install fzf tree
 ```
